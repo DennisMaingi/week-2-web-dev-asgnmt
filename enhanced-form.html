@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enhanced HTML5: Lists, Tables, Media & Form</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 2rem; background: #f9f9f9; color: #222; }
+        header, main, section, footer { margin-bottom: 2rem; }
+        h1, h2, h3 { color: #2a4d69; }
+        table { border-collapse: collapse; width: 100%; margin-bottom: 1rem; }
+        th, td { border: 1px solid #ccc; padding: 0.5rem; text-align: left; }
+        th { background: #e3eafc; }
+        fieldset { border: 1px solid #bbb; padding: 1rem; margin-bottom: 1rem; }
+        legend { font-weight: bold; }
+        label { display: block; margin-top: 0.5rem; }
+        input, select, textarea { width: 100%; padding: 0.4rem; margin-top: 0.2rem; box-sizing: border-box; }
+        .form-row { margin-bottom: 1rem; }
+        button { background: #2a4d69; color: #fff; border: none; padding: 0.7rem 1.5rem; border-radius: 4px; cursor: pointer; }
+        button:hover { background: #1b3147; }
+        .media-group { display: flex; gap: 2rem; align-items: flex-start; flex-wrap: wrap; }
+        .media-group img, .media-group video { max-width: 300px; border-radius: 8px; box-shadow: 0 2px 8px #ccc; }
+        .media-group audio { width: 300px; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>HTML5 Features Showcase</h1>
+        <nav>
+            <ul>
+                <li><a href="#lists">Lists</a></li>
+                <li><a href="#tables">Tables</a></li>
+                <li><a href="#media">Media</a></li>
+                <li><a href="#form">Form</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="lists">
+            <h2>Organizing Content with Lists</h2>
+            <h3>Favorite Fruits (Unordered List)</h3>
+            <ul>
+                <li>Apple</li>
+                <li>Banana</li>
+                <li>Cherry</li>
+                <li>Mango</li>
+            </ul>
+            <h3>Steps to Make Tea (Ordered List)</h3>
+            <ol>
+                <li>Boil water</li>
+                <li>Add tea leaves</li>
+                <li>Steep for 3-5 minutes</li>
+                <li>Strain and serve</li>
+            </ol>
+            <h3>Programming Languages (Description List)</h3>
+            <dl>
+                <dt>HTML</dt>
+                <dd>Markup language for web pages</dd>
+                <dt>CSS</dt>
+                <dd>Stylesheet language for web design</dd>
+                <dt>JavaScript</dt>
+                <dd>Scripting language for interactivity</dd>
+            </dl>
+        </section>
+
+        <section id="tables">
+            <h2>Tabular Data Example</h2>
+            <table>
+                <caption>Sample Student Grades</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">Name</th>
+                        <th scope="col">Subject</th>
+                        <th scope="col">Grade</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Alice</td>
+                        <td>Math</td>
+                        <td>A</td>
+                    </tr>
+                    <tr>
+                        <td>Bob</td>
+                        <td>Science</td>
+                        <td>B+</td>
+                    </tr>
+                    <tr>
+                        <td>Charlie</td>
+                        <td>History</td>
+                        <td>A-</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="media">
+            <h2>Embedded Media</h2>
+            <div class="media-group">
+                <figure>
+                    <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=400&q=80" alt="Nature landscape">
+                    <figcaption>Beautiful Nature (Image)</figcaption>
+                </figure>
+                <figure>
+                    <audio controls>
+                        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+                        Your browser does not support the audio element.
+                    </audio>
+                    <figcaption>Sample Audio</figcaption>
+                </figure>
+                <figure>
+                    <video controls width="300">
+                        <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                    <figcaption>Sample Video</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <section id="form">
+            <h2>Registration Form</h2>
+            <form action="#" method="post" autocomplete="on">
+                <fieldset>
+                    <legend>Personal Information</legend>
+                    <div class="form-row">
+                        <label for="fullname">Full Name <span aria-hidden="true" style="color:red">*</span></label>
+                        <input type="text" id="fullname" name="fullname" placeholder="e.g. Jane Doe" required minlength="2" maxlength="50" autocomplete="name">
+                    </div>
+                    <div class="form-row">
+                        <label for="email">Email <span aria-hidden="true" style="color:red">*</span></label>
+                        <input type="email" id="email" name="email" placeholder="e.g. jane@example.com" required autocomplete="email">
+                    </div>
+                    <div class="form-row">
+                        <label for="dob">Date of Birth</label>
+                        <input type="date" id="dob" name="dob" min="1900-01-01" max="2020-12-31" autocomplete="bday">
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Account Details</legend>
+                    <div class="form-row">
+                        <label for="username">Username <span aria-hidden="true" style="color:red">*</span></label>
+                        <input type="text" id="username" name="username" required pattern="[A-Za-z0-9_]{5,15}" title="5-15 letters, numbers, or underscores" placeholder="Choose a username" autocomplete="username">
+                    </div>
+                    <div class="form-row">
+                        <label for="password">Password <span aria-hidden="true" style="color:red">*</span></label>
+                        <input type="password" id="password" name="password" required minlength="8" maxlength="20" pattern="(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d]{8,}" title="8-20 characters, at least one letter and one number" placeholder="Create a password" autocomplete="new-password">
+                    </div>
+                    <div class="form-row">
+                        <label for="confirm">Confirm Password <span aria-hidden="true" style="color:red">*</span></label>
+                        <input type="password" id="confirm" name="confirm" required minlength="8" maxlength="20" placeholder="Re-enter password" autocomplete="new-password">
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Preferences</legend>
+                    <div class="form-row">
+                        <label for="country">Country</label>
+                        <select id="country" name="country" required>
+                            <option value="">--Select--</option>
+                            <option value="us">United States</option>
+                            <option value="uk">United Kingdom</option>
+                            <option value="ca">Canada</option>
+                            <option value="au">Australia</option>
+                        </select>
+                    </div>
+                    <div class="form-row">
+                        <label>Gender</label>
+                        <input type="radio" id="gender-male" name="gender" value="male" required>
+                        <label for="gender-male" style="display:inline">Male</label>
+                        <input type="radio" id="gender-female" name="gender" value="female">
+                        <label for="gender-female" style="display:inline">Female</label>
+                        <input type="radio" id="gender-other" name="gender" value="other">
+                        <label for="gender-other" style="display:inline">Other</label>
+                    </div>
+                    <div class="form-row">
+                        <label for="bio">Short Bio</label>
+                        <textarea id="bio" name="bio" rows="3" maxlength="200" placeholder="Tell us about yourself (max 200 chars)"></textarea>
+                    </div>
+                    <div class="form-row">
+                        <label for="newsletter">
+                            <input type="checkbox" id="newsletter" name="newsletter" checked readonly>
+                            Subscribe to newsletter (mandatory)
+                        </label>
+                    </div>
+                </fieldset>
+
+                <button type="submit">Register</button>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 HTML5 Dennis Maingi. All rights reserved.</p>
+    </footer>
+</body>
+</html>
